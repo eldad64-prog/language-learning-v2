@@ -617,3 +617,4 @@ body:not(.ux-learner) .lg-fab,body.ux-home .lg-fab,body:has(#itemModal) .lg-fab,
 .dgroup,.dgroup summary{box-shadow:none}
 .dgroup.g-start{box-shadow:0 6px 0 #0d47a1}.dgroup.g-trip{box-shadow:0 6px 0 #00695c}.dgroup.g-body{box-shadow:0 6px 0 #e65100}.dgroup.g-life{box-shadow:0 6px 0 #2e7d32}
 .ux-flip>:not(.ux-cover),.ux-cover{transition-duration:.25s;transition-delay:0s}.help-fab{animation-iteration-count:3!important}
+.ux-flip{flex-shrink:0}

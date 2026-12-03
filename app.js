@@ -522,7 +522,7 @@ function openUxMenu(){$('#uxMenu')?.remove();const src=[$('#homeInvite'),$('#ins
  const c=document.createElement('button');c.type='button';c.className='secondary ux-close';c.textContent=ux('סגירה');c.addEventListener('click',()=>m.remove());sheet.appendChild(c);m.addEventListener('click',e=>{if(e.target===m)m.remove()});document.body.appendChild(m)}
 // --- word card: think first, tap to flip, swipe to move on ---
 function enhanceItem(){const m=$('#itemModal');if(!m||m.dataset.ux)return;m.dataset.ux='1';const sheet=m.querySelector('.item-sheet');const src=m.querySelector('.item-source')?.closest('.item-row');if(!sheet||!src||sheet.classList.contains('practice'))return;
- const lbl=src.previousElementSibling?.classList.contains('item-label')?src.previousElementSibling:null;const wrap=document.createElement('div');wrap.className='ux-flip';src.before(wrap);if(lbl)wrap.appendChild(lbl);wrap.appendChild(src);
+ const lbl=src.previousElementSibling?.classList.contains('item-label')?src.previousElementSibling:null;const wrap=document.createElement('div');wrap.className='ux-flip';src.before(wrap);if(lbl)wrap.appendChild(lbl);wrap.appendChild(src);let nx=wrap.nextElementSibling;while(nx&&nx.classList.contains('item-pron')){const z=nx.nextElementSibling;wrap.appendChild(nx);nx=z}
  const cover=document.createElement('button');cover.type='button';cover.className='ux-cover';cover.textContent=ux('🤔 נסו להיזכר… הקישו כדי לגלות');wrap.appendChild(cover);
  cover.addEventListener('click',()=>{wrap.classList.add('open');setTimeout(()=>src.querySelector('.speak-btn')?.click(),350)});
  const hint=document.createElement('small');hint.className='ux-swipe';hint.textContent=ux('👉 החלקה: ימינה = תרגלתי · שמאלה = הבא');m.querySelector('.item-nav')?.after(hint);
