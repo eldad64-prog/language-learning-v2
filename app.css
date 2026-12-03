@@ -606,3 +606,14 @@ body:not(.ux-learner) .lg-fab,body.ux-home .lg-fab,body:has(#itemModal) .lg-fab,
 .dgroup summary::after{content:'⌄';color:#fff;font-size:22px;font-weight:900;transition:transform .2s}
 .dgroup[open] summary::after{transform:rotate(180deg)}
 @media (prefers-reduced-motion:reduce){.dgroup .dg-icon{animation:none}}
+/* v80 speed: lighter, shorter animations for phones */
+.lingo{filter:none!important;will-change:transform}
+#uxLingo .lingo{animation-iteration-count:4}
+.lg-fab .lingo,.ux-tip .lingo,.lg-head .lingo{animation:none}
+.ux-floaters span{animation-iteration-count:2;will-change:transform}
+.home-flags span{animation-iteration-count:3}
+#enterWorld{animation-iteration-count:3}
+.dgroup .dg-icon{animation-iteration-count:2}
+.dgroup,.dgroup summary{box-shadow:none}
+.dgroup.g-start{box-shadow:0 6px 0 #0d47a1}.dgroup.g-trip{box-shadow:0 6px 0 #00695c}.dgroup.g-body{box-shadow:0 6px 0 #e65100}.dgroup.g-life{box-shadow:0 6px 0 #2e7d32}
+.ux-flip>:not(.ux-cover),.ux-cover{transition-duration:.25s;transition-delay:0s}.help-fab{animation-iteration-count:3!important}
