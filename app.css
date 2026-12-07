@@ -619,3 +619,5 @@ body:not(.ux-learner) .lg-fab,body.ux-home .lg-fab,body:has(#itemModal) .lg-fab,
 .ux-flip>:not(.ux-cover),.ux-cover{transition-duration:.25s;transition-delay:0s}.help-fab{animation-iteration-count:3!important}
 .ux-flip{flex-shrink:0}
 .ux-opts{display:flex;gap:8px;margin:10px 0 2px}.ux-opt{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:1.5px solid #cfe3fa;background:linear-gradient(180deg,#fff,#eef6fe);border-radius:16px;padding:9px 6px;font:inherit;font-size:12.5px;font-weight:700;color:#5a6b80;cursor:pointer;box-shadow:0 3px 0 #d6e6f7}.ux-opt b{font-size:14.5px;color:var(--ink)}.ux-opt:active{transform:translateY(2px);box-shadow:0 1px 0 #d6e6f7}
+.ux-tip{top:calc(70px + env(safe-area-inset-top));bottom:auto;animation-name:uxDrop}.ux-tip.out{animation:uxLift .25s forwards}@keyframes uxDrop{from{transform:translateY(-30px);opacity:0}to{transform:none;opacity:1}}@keyframes uxLift{to{transform:translateY(-30px);opacity:0}}
+.ux-tip.in{position:static;margin:12px 0 4px;max-width:none;box-shadow:0 6px 18px rgba(11,42,91,.14);animation-name:uxUp}
