@@ -626,3 +626,5 @@ body:not(.ux-learner) .lg-fab,body.ux-home .lg-fab,body:has(#itemModal) .lg-fab,
 .lesson-sheet{text-align:center}.lesson-sheet p{margin:6px 0}.lesson-sheet .primary{width:100%;margin-top:14px}.lesson-sheet .secondary{width:100%;margin-top:8px}
 
 .ts-dates{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ts-date{font-size:.78rem;font-weight:600;background:#fff;border:1px solid #dbe5f3;border-radius:999px;padding:3px 9px;direction:rtl}.ts-date.good{color:#15803d}.ts-date.mid{color:#b45309}.ts-date.bad{color:#b91c1c}.ts-more{font-size:.78rem;color:#6b7a93;padding:3px 4px}
+
+.invite-app{text-decoration:none;display:flex;align-items:center;justify-content:center}
