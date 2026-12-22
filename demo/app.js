@@ -271,38 +271,47 @@ const CV_TXT={
  zh:{name:'中文',lang:'我的语言',tap:'按下说话',listen:'正在听...请说话',said:'对方说：',you:'你说：',hello:'按麦克风开始说话 🙂',again:'🔊 再听一次',noSR:'此浏览器不支持语音识别',err:'没听清，请再试一次',mic:'请允许使用麦克风',net:'翻译需要网络',tr:'正在翻译...'}};
 function openConvo(){if(!hasFull()){showUpgrade('🗣️ שיחה עם אדם זר');return}$('#itemModal')?.remove();const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  let me=['he','th','en','zh'].includes(translation)?translation:'he',them=['he','th','en','zh'].includes(learning)?learning:'th';if(me===them)them=me==='th'?'he':'th';
- const hist=[];let rec=null;
+ const hist=[];let rec=null,auto=true,gen=0,closed=false;
  const m=document.createElement('div');m.id='itemModal';m.className='item-modal convo-modal';
  const side=(k)=>'<div class="cv-side cv-'+k+'" data-side="'+k+'"><div class="cv-top"><label><span class="cv-l"></span> <select class="cv-sel">'+['he','th','en','zh'].map(x=>'<option value="'+x+'">'+CV_TXT[x].name+'</option>').join('')+'</select></label><button type="button" class="cv-again"></button></div><div class="cv-box" aria-live="polite"></div><button type="button" class="mic-btn cv-mic" aria-label="mic">🎤</button><small class="cv-tap"></small></div>';
- m.innerHTML='<div class="convo" role="dialog" aria-modal="true">'+side('them')+'<div class="cv-mid"><button type="button" class="cv-hist-btn">📜 היסטוריה</button><b>🗣️ שיחה</b><button type="button" class="cv-close">✕ סגירה</button></div>'+side('me')+'<div class="cv-hist hidden"></div></div>';
+ m.innerHTML='<div class="convo" role="dialog" aria-modal="true">'+side('them')+'<div class="cv-mid"><button type="button" class="cv-hist-btn">📜 היסטוריה</button><button type="button" class="cv-auto on"></button><button type="button" class="cv-close">✕ סגירה</button></div>'+side('me')+'<div class="cv-hist hidden"></div></div>';
  document.body.appendChild(m);
  const S={me:{el:m.querySelector('.cv-me'),get lang(){return me},set lang(v){me=v}},them:{el:m.querySelector('.cv-them'),get lang(){return them},set lang(v){them=v}}};
  const other=k=>k==='me'?'them':'me';
  const paint=k=>{const s=S[k],t=CV_TXT[s.lang],el=s.el;el.setAttribute('lang',s.lang);el.dir=s.lang==='he'?'rtl':'ltr';el.querySelector('.cv-l').textContent=t.lang;el.querySelector('.cv-sel').value=s.lang;el.querySelector('.cv-again').textContent=t.again;el.querySelector('.cv-tap').textContent=el.classList.contains('listening')?t.listen:t.tap;if(!el.querySelector('.cv-box').dataset.used)el.querySelector('.cv-box').innerHTML='<p class="cv-hello">'+escapeHtml(t.hello)+'</p>'};
  const show=(k,html)=>{const b=S[k].el.querySelector('.cv-box');b.dataset.used='1';b.innerHTML=html};
- let last={me:null,them:null};
+ let last={me:null,them:null};const cache=new Map();
+ const trq=(x,f,to)=>{const key=f+'|'+to+'|'+x;if(!cache.has(key))cache.set(key,translateText(x,f,to).catch(e=>{cache.delete(key);throw e}));return cache.get(key)};
+ try{speechSynthesis.getVoices()}catch{}if(navigator.onLine)trq('ok','en',them).catch(()=>{});
  const run=async(k,text)=>{const o=other(k),f=S[k].lang,to=S[o].lang;text=(text||'').trim();if(!text)return;
   show(k,'<small>'+escapeHtml(CV_TXT[f].you)+'</small><p class="cv-mine">'+escapeHtml(text)+'</p>');
-  if(f===to){show(o,'<small>'+escapeHtml(CV_TXT[to].said)+'</small><p class="cv-big">'+escapeHtml(text)+'</p>');last[o]={text,lang:to};speakText(text,to);return}
-  if(!navigator.onLine){show(o,'<p class="cv-hello">📴 '+escapeHtml(CV_TXT[to].net)+'</p>');return}
+  if(f===to){show(o,'<small>'+escapeHtml(CV_TXT[to].said)+'</small><p class="cv-big">'+escapeHtml(text)+'</p>');last[o]={text,lang:to};await sayWait(text,to,1);next(o);return}
+  if(!navigator.onLine){show(o,'<p class="cv-hello">📴 '+escapeHtml(CV_TXT[to].net)+'</p>');next(k);return}
   show(o,'<p class="cv-hello">'+escapeHtml(CV_TXT[to].tr)+'</p>');
-  try{const out=await translateText(text,f,to);
+  try{const out=await trq(text,f,to);
    show(o,'<small>'+escapeHtml(CV_TXT[to].said)+'</small><p class="cv-big">'+escapeHtml(out.text)+'</p><p class="cv-mine">'+escapeHtml(text)+'</p>');
-   last[o]={text:out.text,lang:to};speakText(out.text,to);hist.unshift({k,f,to,src:text,out:out.text});if(hist.length>40)hist.pop();logEvent('instant',{from:f,to,mode:'convo'})}
-  catch(e){show(o,'<p class="cv-hello">⚠️ '+escapeHtml(CV_TXT[to].err)+'</p>')}};
+   last[o]={text:out.text,lang:to};hist.unshift({k,f,to,src:text,out:out.text});if(hist.length>40)hist.pop();logEvent('instant',{from:f,to,mode:'convo'});await sayWait(out.text,to,1);next(o)}
+  catch(e){show(o,'<p class="cv-hello">⚠️ '+escapeHtml(CV_TXT[to].err)+'</p>');next(k)}};
+ const next=k=>{if(auto&&!closed)setTimeout(()=>{if(auto&&!closed)listen(k)},250)};
  const listen=k=>{const el=S[k].el,t=CV_TXT[S[k].lang],tap=el.querySelector('.cv-tap');if(!SR){tap.textContent=t.noSR;return}
-  try{rec&&rec.abort()}catch{}try{speechSynthesis.cancel()}catch{}
-  rec=new SR();rec.lang=speechLang[S[k].lang]||S[k].lang;rec.interimResults=false;rec.maxAlternatives=1;
+  const my=++gen;try{rec&&rec.abort()}catch{}
+  rec=new SR();rec.lang=speechLang[S[k].lang]||S[k].lang;rec.interimResults=true;const r=rec;let done=false,cur='',quiet=null,pre=null;
+  const fin=()=>{if(done)return;done=true;clearTimeout(quiet);clearTimeout(pre);try{r.stop()}catch{}if(cur.trim())run(k,cur)};rec.maxAlternatives=1;
   $$('.cv-side').forEach(x=>x.classList.remove('listening'));el.classList.add('listening');tap.textContent=t.listen;
-  rec.onresult=e=>{const txt=e.results[0][0].transcript;run(k,txt)};
-  rec.onerror=e=>{tap.textContent=e.error==='not-allowed'?t.mic:t.err};
-  rec.onend=()=>{el.classList.remove('listening');setTimeout(()=>{if(!el.classList.contains('listening')&&tap.textContent===t.listen)tap.textContent=t.tap},50)};
+  rec.onresult=e=>{if(done)return;let s='',isF=false;for(let i=0;i<e.results.length;i++){s+=e.results[i][0].transcript;if(e.results[i].isFinal)isF=true}cur=s;
+   show(k,'<p class="cv-mine">'+escapeHtml(s)+' …</p>');if(isF){fin();return}
+   clearTimeout(pre);pre=setTimeout(()=>{const o=other(k);if(S[k].lang!==S[o].lang&&navigator.onLine&&cur.trim())trq(cur.trim(),S[k].lang,S[o].lang).catch(()=>{})},250);
+   clearTimeout(quiet);quiet=setTimeout(fin,1100)};
+  rec.onerror=e=>{if(e.error==='not-allowed'){auto=false;paintAuto()}if(!auto)tap.textContent=e.error==='not-allowed'?t.mic:t.err};
+  rec.onend=()=>{if(my!==gen)return;el.classList.remove('listening');if(!done&&cur.trim())fin();else if(!done&&auto&&!closed)setTimeout(()=>{if(my===gen&&auto&&!closed)listen(k)},300);setTimeout(()=>{if(!el.classList.contains('listening')&&tap.textContent===t.listen)tap.textContent=t.tap},50)};
   try{rec.start()}catch{el.classList.remove('listening');tap.textContent=t.err}};
  ['me','them'].forEach(k=>{const el=S[k].el;paint(k);
-  el.querySelector('.cv-mic').addEventListener('click',()=>listen(k));
+  el.querySelector('.cv-mic').addEventListener('click',()=>{try{speechSynthesis.cancel()}catch{}listen(k)});
   el.querySelector('.cv-again').addEventListener('click',()=>{const l=last[k];if(l)speakText(l.text,l.lang)});
   el.querySelector('.cv-sel').addEventListener('change',e=>{S[k].lang=e.target.value;delete el.querySelector('.cv-box').dataset.used;last[k]=null;paint(k)})});
- const close=()=>{try{rec&&rec.abort()}catch{}try{speechSynthesis.cancel()}catch{}m.remove()};
+ const ab=m.querySelector('.cv-auto'),paintAuto=()=>{ab.classList.toggle('on',auto);ab.textContent=auto?L('🔁 רציף: פועל','🔁 ต่อเนื่อง: เปิด','🔁 Hands-free: on'):L('⏸️ רציף: כבוי','⏸️ ต่อเนื่อง: ปิด','⏸️ Hands-free: off')};paintAuto();
+ ab.addEventListener('click',()=>{auto=!auto;paintAuto();if(!auto){gen++;try{rec&&rec.abort()}catch{}$$('.cv-side').forEach(x=>{x.classList.remove('listening');x.querySelector('.cv-tap').textContent=CV_TXT[S[x.dataset.side].lang].tap})}else listen('me')});
+ const close=()=>{closed=true;gen++;try{rec&&rec.abort()}catch{}try{speechSynthesis.cancel()}catch{}m.remove()};
  m.querySelector('.cv-close').addEventListener('click',close);
  const hb=m.querySelector('.cv-hist');
  m.querySelector('.cv-hist-btn').addEventListener('click',()=>{if(!hb.classList.contains('hidden')){hb.classList.add('hidden');return}
