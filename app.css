@@ -101,7 +101,7 @@ main{max-width:1120px;margin:auto;padding:36px 20px}
 .admin-box p{font-size:13px;color:var(--muted);line-height:1.7}
 .admin-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
 #showWords,#showSentences{font-size:15px;padding:12px 22px;border-radius:999px}
-#showWords:before{content:'🔤 '}#showSentences:before{content:'💬 '}#startTest:before{content:'🏆 '}
+#showWords:before{content:'🔤 '}#showSentences:before{content:'💬 '}#startTest:before{content:'📝 '}#startSentTest:before{content:'💬 '}
 .admin-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
 .table-wrap{overflow:auto;margin-top:14px;font-size:13px}
 table{width:100%;border-collapse:collapse;min-width:440px}
@@ -345,6 +345,9 @@ i.zero{background:#e9eef4}i.lo{background:#a7ecd2}i.md{background:#3fd3a0}i.hi{b
 .install-fab{position:fixed;bottom:18px;right:18px;z-index:30;border:0;border-radius:999px;padding:14px 18px;font:inherit;font-size:14px;font-weight:800;color:#fff;cursor:pointer;background:linear-gradient(110deg,var(--violet),var(--pink));box-shadow:0 8px 20px rgba(21,101,192,.4)}.install-fab:active{transform:scale(.95)}
 /* Instant sentences */
 .instant-start{background:linear-gradient(135deg,#42a5f5,#1e88e5)!important}
+.convo-start{background:linear-gradient(135deg,#26a69a,#00897b)!important;color:#fff!important}
+.extra-tools #startTalk{flex:1 1 100%;width:100%;min-height:56px;font-size:20px;order:2}.extra-tools #startTest,.extra-tools #startSentTest{order:1}.extra-tools>:not(#startTest):not(#startSentTest):not(#startTalk):not(.ux-tools-title){order:3}
+.item-sheet.talk{text-align:center}.talk-how{margin:6px 0 10px;font-weight:600;color:#37474f}.talk-log{max-height:38vh;overflow:auto;display:flex;flex-direction:column;gap:8px;margin:8px 0 12px;text-align:start}.talk-b{padding:10px 14px;border-radius:16px;font-size:19px;line-height:1.4;max-width:88%}.talk-me{align-self:flex-start;background:#e3f2fd}.talk-me small{display:block;font-size:13px;color:#607d8b}.talk-app{align-self:flex-end;background:#e0f2f1;font-weight:700}.talk-hint{align-self:center;background:#fff8e1;font-size:16px;text-align:center}.talk-list{margin-top:12px;text-align:start}.talk-list summary{cursor:pointer;font-weight:700;padding:8px 0}.talk-it{display:block;width:100%;text-align:start;background:#f5f9fc;border:1px solid #e2eaf3;border-radius:12px;padding:8px 12px;margin:6px 0;font:inherit;cursor:pointer}.talk-it b{display:block;font-size:18px}.talk-it small{color:#607d8b}.talk-go{width:100%;min-height:52px;margin-top:10px}
 .home-instant{display:block;width:100%;margin-top:12px;min-height:56px;font-size:17px;font-weight:700;border-radius:18px}
 .item-sheet.instant{max-width:560px}
 .instant-title{margin:0 0 4px;font-size:26px;text-align:center}
@@ -657,3 +660,5 @@ body:not(.ux-learner) .lg-fab,body.ux-home .lg-fab,body:has(#itemModal) .lg-fab,
 .cv-h b{font-size:16px;color:#0b2545}
 
 .cv-auto{border:1px solid currentColor;border-radius:999px;padding:6px 12px;background:transparent;color:inherit;font:inherit;font-weight:700}.cv-auto.on{background:#16a34a;color:#fff;border-color:#16a34a}
+
+.cv-help{font-size:16px;font-weight:600;color:#0f766e;margin:8px 0 0;padding-top:6px;border-top:1px dashed #94a3b8}
