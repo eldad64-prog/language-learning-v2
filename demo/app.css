@@ -345,6 +345,8 @@ i.zero{background:#e9eef4}i.lo{background:#a7ecd2}i.md{background:#3fd3a0}i.hi{b
 .install-fab{position:fixed;bottom:18px;right:18px;z-index:30;border:0;border-radius:999px;padding:14px 18px;font:inherit;font-size:14px;font-weight:800;color:#fff;cursor:pointer;background:linear-gradient(110deg,var(--violet),var(--pink));box-shadow:0 8px 20px rgba(21,101,192,.4)}.install-fab:active{transform:scale(.95)}
 /* Instant sentences */
 .instant-start{background:linear-gradient(135deg,#42a5f5,#1e88e5)!important}
+.convo-start{background:linear-gradient(135deg,#26a69a,#00897b)!important;color:#fff!important}
+.type-switch #startConvo{grid-column:1/-1;width:100%;min-height:56px;font-size:20px}
 .home-instant{display:block;width:100%;margin-top:12px;min-height:56px;font-size:17px;font-weight:700;border-radius:18px}
 .item-sheet.instant{max-width:560px}
 .instant-title{margin:0 0 4px;font-size:26px;text-align:center}
